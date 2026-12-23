@@ -1,0 +1,36 @@
+{
+  "name": "depth-chart-widget",
+  "version": "0.1.0",
+  "description": "Cumulative spot and linear perpetual order book charts for six exchanges",
+  "type": "module",
+  "license": "MIT",
+  "author": "LostInSpacexoxo",
+  "repository": { "type": "git", "url": "git+https://github.com/LostInSpacexoxo/depth-chart-widget.git" },
+  "engines": { "node": ">=22" },
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" }, "./browser/*": "./dist/browser/*" },
+  "bin": { "depth-chart-widget": "./dist/cli.js" },
+  "files": ["dist"],
+  "scripts": {
+    "prepare": "npm run build",
+    "build": "tsc && node scripts/build-browser.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import ./test/offline.mjs --test test/*.test.mjs",
+    "test:live": "node scripts/live.mjs",
+    "verify:package": "node scripts/verify-package.mjs"
+  },
+  "dependencies": {
+    "@siebly/htx-api": "1.2.0",
+    "@siebly/hyperliquid-api": "1.1.0",
+    "@siebly/kraken-api": "1.3.0",
+    "coinbase-api": "1.5.0",
+    "decimal.js": "10.6.0",
+    "gateio-api": "1.8.0",
+    "kucoin-api": "2.8.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "esbuild": "0.28.2",
+    "happy-dom": "21.0.4",
+    "typescript": "5.9.3"
+  }
+}
