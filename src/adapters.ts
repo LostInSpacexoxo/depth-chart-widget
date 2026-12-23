@@ -61,7 +61,8 @@ export function createBookReader(network: ConstructorParameters<typeof Gate>[1] 
         }
         if (quote !== 'USDC') throw new InputError('Coinbase linear perpetuals require a USDC quote');
         // Global Derivatives returns [price, amount]. Linear amounts are already base units.
-        const book = await cbPerp.getOrderBook({instrument_name:base + '_USDC-PERPETUAL', depth});
+        const bookDepth = [1, 5, 10, 20, 50, 100].find(limit => limit >= depth)!;
+        const book = await cbPerp.getOrderBook({instrument_name:base + '_USDC-PERPETUAL', depth:bookDepth});
         return mapSides(book, row => [row[0], row[1]]);
       }
       case 'kraken': {

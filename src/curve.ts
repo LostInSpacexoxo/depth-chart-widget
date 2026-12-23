@@ -26,6 +26,8 @@ export function normalize(options: ChartOptions = {}) {
   const exchange = choice(options.exchange ?? 'gateio', exchanges, 'exchange');
   const market = choice(options.market ?? 'spot', ['spot','perp'] as const, 'market');
   const defaults = { gateio:'BTC/USDT', kucoin:'BTC/USDT', coinbase:market === 'perp' ? 'BTC/USDC' : 'BTC/USD', kraken:'BTC/USD', htx:'BTC/USDT', hyperliquid:market === 'perp' ? 'BTC/USDC' : 'UBTC/USDC' };
+  if (options.fixture !== undefined && typeof options.fixture !== 'boolean') throw new InputError('fixture must be boolean');
+  if (options.symbol !== undefined && typeof options.symbol !== 'string') throw new InputError('symbol must be BASE/QUOTE');
   const symbol = (options.symbol ?? defaults[exchange]).toUpperCase();
   if (!/^[A-Z0-9.]{1,24}\/[A-Z0-9.]{1,24}$/.test(symbol)) throw new InputError('symbol must be BASE/QUOTE');
   const depth = options.depth ?? 25;
@@ -96,7 +98,7 @@ export function fixtureBook(): LevelBook {
     return Array.from({length:100}, (_, i) => {
       const offset = new D(i).times('0.12').plus('0.05');
       const price = new D(100).plus(offset.times(direction));
-      const size = new D((i * (direction < 0 ? 7 : 11)) % 17 + 3).div(10);
+      const size = new D(i).times(direction < 0 ? 7 : 11).mod(17).plus(3).div(10);
       return [price.toString(), size.toString()];
     });
   }

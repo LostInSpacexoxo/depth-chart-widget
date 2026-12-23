@@ -25,7 +25,7 @@ const cases = [
   ['kucoin','spot',[['/orderbook/level2_100',{symbol:'BTC-USDT'},ku(strings)]]],
   ['kucoin','perp',[['/level2/depth100',{symbol:'XBTUSDTM'},ku(plain)],['/contracts/XBTUSDTM',{},ku({multiplier:0.01})]],true],
   ['coinbase','spot',[['/market/product_book',{product_id:'BTC-USD',limit:3},{pricebook:book(([p,s])=>({price:String(p),size:String(s)}))}]]],
-  ['coinbase','perp',[['/api/v2',{method:'public/get_order_book',instrument_name:'BTC_USDC-PERPETUAL',depth:3},{jsonrpc:'2.0',result:plain}]]],
+  ['coinbase','perp',[['/api/v2',{method:'public/get_order_book',instrument_name:'BTC_USDC-PERPETUAL',depth:5},{jsonrpc:'2.0',result:plain}]]],
   ['kraken','spot',[['/public/Depth',{pair:'XBTUSD',count:3},{error:[],result:{XXBTZUSD:book(([p,s])=>[String(p),String(s),1])}}]]],
   ['kraken','perp',[['/v3/orderbook',{symbol:'PF_XBTUSD'},kr(plain)],['/v3/instruments',{}, {result:'success',instruments:[{symbol:'PI_XBTUSD',contractSize:1},{symbol:'PF_XBTUSD',contractSize:0.01}]}]],true],
   ['htx','spot',[['/market/depth',{symbol:'btcusdt',type:'step0'},tick]]],

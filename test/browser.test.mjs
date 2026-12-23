@@ -75,3 +75,45 @@ test('live URL uses script origin; stale responses and disconnect cannot overwri
   widget.remove();
   assert.ok(calls[2].options.signal.aborted);
 });
+
+test('iframe maps query options and renders a standalone fixture',async t=>{
+  const w = new Window({url:'http://localhost/embed.html?mode=fixture&refresh=0&exchange=hyperliquid&symbol=UBTC%2FUSDC&rangeBps=100&metric=notional&theme=light',settings:{enableJavaScriptEvaluation:true}});
+  t.after(()=>w.happyDOM.abort());
+  w.fetch = ()=>assert.fail('Iframe fixture attempted a fetch');
+  const html = await readFile(new URL('../dist/browser/embed.html',import.meta.url),'utf8');
+  const detached = new w.DOMParser().parseFromString(html,'text/html');
+  const [external, inline] = detached.querySelectorAll('script');
+  assert.equal(external.getAttribute('src'),'./depth-chart.js');
+  w.eval(bundle);
+  w.eval(inline.textContent);
+  await tick();
+  const widget = w.document.querySelector('depth-chart-widget');
+  assert.equal(widget.getAttribute('range-bps'),'100');
+  assert.equal(widget.shadowRoot.querySelector('svg').dataset.theme,'light');
+  assert.equal(widget.shadowRoot.querySelector('svg').dataset.metric,'notional');
+  assert.match(widget.shadowRoot.textContent,/UBTC\/USDC/);
+  widget.remove();
+});
+test('refresh waits for completion, clamps the interval, and cancels on disconnect',async t=>{
+  const w = new Window({url:'http://localhost',settings:{enableJavaScriptEvaluation:true}});
+  t.after(()=>w.happyDOM.abort());
+  const pending = [], timers = new Map();
+  w.fetch = () => new Promise(resolve=>pending.push(resolve));
+  w.setTimeout = (fn,delay)=>{const id = Symbol(); timers.set(id,{fn,delay}); return id;};
+  w.clearTimeout = id=>timers.delete(id);
+  w.eval(bundle);
+  const el = w.document.createElement('depth-chart-widget');
+  el.setAttribute('refresh','10'); w.document.body.append(el);
+  await tick();
+  assert.equal(pending.length,1); assert.equal(timers.size,0);
+  pending.shift()({ok:false,status:503});
+  await tick();
+  const [[id,timer]] = timers;
+  assert.equal(timer.delay,1000);
+  timers.delete(id); timer.fn();
+  assert.equal(pending.length,1);
+  pending.shift()({ok:true,json:()=>fetchDepthChart({fixture:true})});
+  await tick();
+  assert.equal(timers.size,1);
+  el.remove(); assert.equal(timers.size,0);
+});

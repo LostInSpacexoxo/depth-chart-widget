@@ -16,7 +16,7 @@ button{color:var(--muted);background:transparent;border:1px solid transparent;bo
 button[aria-pressed=true]{color:var(--ink);border-color:var(--line);background:color-mix(in srgb,var(--ink) 8%,transparent)}
 button:hover,button:focus-visible{color:var(--accent);outline:1px solid var(--accent)}
 svg{display:block;width:100%;height:auto}.plot{position:relative;min-height:90px}
-output{position:absolute;pointer-events:none;top:26%;max-width:85%;padding:7px 10px;background:var(--panel);border:1px solid var(--line);border-radius:5px;color:var(--ink);font:12px/1.5 ui-monospace,monospace;white-space:pre-line}
+output{position:absolute;pointer-events:none;top:26%;max-width:85%;padding:7px 10px;background:var(--panel);border:1px solid var(--line);border-radius:5px;color:var(--ink);font:12px/1.5 ui-monospace,monospace;white-space:pre-line;overflow-wrap:anywhere}
 .status::before{content:'';display:inline-block;width:7px;height:7px;background:var(--accent);border-radius:50%;margin-right:7px}
 .status[data-state=Error]::before{background:#ff777d}
 @media(max-width:480px){header,footer{padding:6px 9px}button{padding:5px}.group{gap:2px}}
