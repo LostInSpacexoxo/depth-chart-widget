@@ -1,0 +1,81 @@
+{
+  "exchange": "gateio",
+  "market": "spot",
+  "symbol": "BTC/USDT",
+  "depth": 2,
+  "rangeBps": null,
+  "fixture": true,
+  "bestBid": "99.95",
+  "bestAsk": "100.05",
+  "midPrice": "100",
+  "spread": "0.1",
+  "spreadBps": "10",
+  "bids": [
+    {
+      "price": "99.95",
+      "size": "0.3",
+      "cumulativeSize": "0.3",
+      "notional": "29.985",
+      "cumulativeNotional": "29.985",
+      "distanceBps": "-5"
+    },
+    {
+      "price": "99.83",
+      "size": "1",
+      "cumulativeSize": "1.3",
+      "notional": "99.83",
+      "cumulativeNotional": "129.815",
+      "distanceBps": "-17"
+    }
+  ],
+  "asks": [
+    {
+      "price": "100.05",
+      "size": "0.3",
+      "cumulativeSize": "0.3",
+      "notional": "30.015",
+      "cumulativeNotional": "30.015",
+      "distanceBps": "5"
+    },
+    {
+      "price": "100.17",
+      "size": "1.4",
+      "cumulativeSize": "1.7",
+      "notional": "140.238",
+      "cumulativeNotional": "170.253",
+      "distanceBps": "17"
+    }
+  ],
+  "maxCumulativeSize": "1.7",
+  "maxCumulativeNotional": "170.253",
+  "bands": [
+    {
+      "bps": 25,
+      "bidSize": "1.3",
+      "askSize": "1.7",
+      "bidNotional": "129.815",
+      "askNotional": "170.253"
+    },
+    {
+      "bps": 50,
+      "bidSize": "1.3",
+      "askSize": "1.7",
+      "bidNotional": "129.815",
+      "askNotional": "170.253"
+    },
+    {
+      "bps": 100,
+      "bidSize": "1.3",
+      "askSize": "1.7",
+      "bidNotional": "129.815",
+      "askNotional": "170.253"
+    },
+    {
+      "bps": 200,
+      "bidSize": "1.3",
+      "askSize": "1.7",
+      "bidNotional": "129.815",
+      "askNotional": "170.253"
+    }
+  ]
+}
