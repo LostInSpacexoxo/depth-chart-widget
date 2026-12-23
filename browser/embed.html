@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order book depth</title><style>body{margin:0;background:transparent}</style></head>
+<body><script src="./depth-chart.js"></script><script>
+const widget = document.createElement('depth-chart-widget');
+const params = new URLSearchParams(location.search);
+for (const name of ['exchange','symbol','market','depth','rangeBps','range-bps','metric','theme','refresh','mode','endpoint']) {
+  if (params.has(name)) widget.setAttribute(name === 'rangeBps' ? 'range-bps' : name, params.get(name));
+}
+document.body.append(widget);
+</script></body></html>

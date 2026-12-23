@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Depth Chart · Order book explorer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e8ede8;color:#142a30;font:16px/1.5 system-ui,sans-serif}
+main{width:min(100% - 32px,960px);margin:clamp(24px,6vw,80px) auto}
+header{display:flex;align-items:center;gap:14px;border-bottom:1px solid #9faea6;padding-bottom:22px}
+header svg{background:#193731;border-radius:8px;padding:8px}h1{font-size:clamp(28px,5vw,46px);line-height:1.05;letter-spacing:-.05em;margin:0;font-weight:650}
+form{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:25px 0 20px}
+label{display:grid;gap:4px;color:#42554e;font-size:12px;font-weight:600}
+input,select,button{font:inherit;font-size:15px;border:1px solid #aebdb4;border-radius:5px;background:#f8faf5;color:#142a30;padding:8px}
+input{max-width:145px}button{background:#193731;color:white;cursor:pointer;border-color:#193731;padding-inline:16px}
+</style></head><body><main>
+<header><svg aria-hidden="true" width="48" height="48" viewBox="0 0 32 32"><path d="M1 5h4v6h4v5h5v9h4v-8h5v-6h5V5h3" stroke="#76e6b7" fill="none" stroke-width="2.5"/></svg><h1>Order book depth</h1></header>
+<form><label>Exchange<select name="exchange"><option value="gateio">Gate</option><option value="kucoin">KuCoin</option><option value="coinbase">Coinbase</option><option value="kraken">Kraken</option><option value="htx">HTX</option><option value="hyperliquid">Hyperliquid</option></select></label>
+<label>Market<select name="market"><option value="spot">Spot</option><option value="perp">Linear perpetual</option></select></label>
+<label>Symbol<input name="symbol" value="BTC/USDT" required></label>
+<label>Source<select name="mode"><option value="fixture">Fixture</option><option value="live">Live</option></select></label>
+<label>Theme<select name="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+<button>Apply</button></form>
+<depth-chart-widget mode="fixture" range-bps="200"></depth-chart-widget></main>
+<script src="./depth-chart.js"></script><script>
+const form = document.querySelector('form'), widget = document.querySelector('depth-chart-widget');
+form.addEventListener('change', event => {
+  if (!['exchange','market'].includes(event.target.name)) return;
+  const {exchange,market,symbol} = form.elements;
+  const perp = market.value === 'perp';
+  const defaults = {hyperliquid:perp ? 'BTC/USDC':'UBTC/USDC',coinbase:perp ? 'BTC/USDC':'BTC/USD',kraken:'BTC/USD'};
+  symbol.value = defaults[exchange.value] || 'BTC/USDT';
+});
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  for (const [name,value] of new FormData(form)) widget.setAttribute(name,value);
+});
+</script></body></html>
