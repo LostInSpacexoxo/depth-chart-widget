@@ -1,6 +1,12 @@
 # depth-chart-widget
 
 ```sh
+npm install depth-chart-widget
+```
+
+Or install directly from GitHub:
+
+```sh
 npm install github:LostInSpacexoxo/depth-chart-widget
 ```
 
@@ -118,11 +124,3 @@ Gate USDT futures, KuCoin futures, Kraken PF instruments and HTX linear swaps us
 ```sh
 npm ci
 npm run typecheck
-npm run build
-npm test
-npm run verify:package
-```
-
-Builds generate ESM, TypeScript declarations and the three standalone assets in `dist/browser/`. Tests block outbound connections and exercise SDK wire responses, local HTTP, the CLI and the Web Component. Package verification installs the tarball and the current Git commit into temporary consumer projects with npm in offline mode. It requires a populated npm cache. To explicitly contact all twelve public markets, run `npm run test:live`.
-
-MIT licensed.
